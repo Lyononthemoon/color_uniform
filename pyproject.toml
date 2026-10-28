@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "color-uniform"
+version = "0.1.0"
+description = "Color-transition uniformity metrics (Hpix, Hrad, Cedge) from cooking/browning photos, with ANOVA-Tukey summary"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Lyononthemoon" }]
+requires-python = ">=3.10"
+keywords = ["food science", "color uniformity", "browning", "image analysis", "frying"]
+classifiers = [
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Image Processing",
+]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "pillow>=9.0",
+    "pandas>=2.0",
+    "openpyxl>=3.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "statsmodels>=0.14"]
+
+[project.scripts]
+color_uniform = "color_uniform.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
